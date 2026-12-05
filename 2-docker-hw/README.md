@@ -53,7 +53,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - configs/prometheus:/etc/prometheus
+      - ./configs/prometheus:/etc/prometheus
       - prometheus-data:/prometheus
     networks:
       - sivkov-av-my-netology-hw
@@ -80,7 +80,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - configs/prometheus:/etc/prometheus
+      - ./configs/prometheus:/etc/prometheus
       - prometheus-data:/prometheus
     networks:
       - sivkov-av-my-netology-hw
@@ -118,7 +118,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - configs/prometheus:/etc/prometheus
+      - ./configs/prometheus:/etc/prometheus
       - prometheus-data:/prometheus
     networks:
       - sivkov-av-my-netology-hw
@@ -141,7 +141,7 @@ services:
     environment:
       - GF_PATHS_CONFIG=/etc/grafana/custom.ini
     volumes:
-      - configs/grafana:/etc/grafana
+      - ./configs/grafana:/etc/grafana
       - grafana-data:/var/lib/grafana
     networks:
       - sivkov-av-my-netology-hw
@@ -184,7 +184,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - configs/prometheus:/etc/prometheus
+      - ./configs/prometheus:/etc/prometheus
       - prometheus-data:/prometheus
     networks:
       - sivkov-av-my-netology-hw
@@ -198,7 +198,7 @@ services:
     environment:
       - GF_PATHS_CONFIG=/etc/grafana/custom.ini
     volumes:
-      - ./6-04/grafana:/etc/grafana
+      - ./configs/grafana:/etc/grafana
       - grafana-data:/var/lib/grafana
     networks:
       - sivkov-av-my-netology-hw
