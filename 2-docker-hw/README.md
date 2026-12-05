@@ -148,6 +148,8 @@ services:
       
 volumes:
   prometheus-data:
+  grafana-data:
+
 networks:
   sivkov-av-my-netology-hw:
     driver: bridge
