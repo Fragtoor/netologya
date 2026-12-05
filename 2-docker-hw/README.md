@@ -290,57 +290,13 @@ networks:
 
 ---
 
-### Задание 4
+### Задание 8
 
-`Приведите ответ в свободной форме........`
 
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
+![Удаление контейнеров, сетей и томов](./img/dz/3.png)
+![Контейнеры больше не работают](./img/dz/3.png)
 
-```
-Поле для вставки кода...
-version: "3.8"
-services:
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: sivkov-av-netology-prometheus
-    restart: unless-stopped
-    ports:
-      - "9090:9090"
-    volumes:
-      - configs/prometheus:/etc/prometheus
-      - prometheus-data:/prometheus
-    networks:
-      - sivkov-av-my-netology-hw
-
-  pushgateway:
-    image: prom/pushgateway:latest
-    container_name: sivkov-av-netology-pushgateway
-    restart: unless-stopped
-    ports:
-      - "9091:9091"
-    networks:
-      - sivkov-av-my-netology-hw
-      
-volumes:
-  prometheus-data:
-networks:
-  sivkov-av-my-netology-hw:
-    driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: 10.5.0.0/16
-
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
-
+---
 
 ### Задание 4
 
