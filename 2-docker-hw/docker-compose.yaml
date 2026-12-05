@@ -1,6 +1,18 @@
 version: "3.8"
-services: {}
-volumes: {}
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: sivkov-av-netology-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./6-04/prometheus:/etc/prometheus
+      - prometheus-data:/prometheus
+    networks:
+      - sivkov-av-my-netology-hw
+volumes:
+  prometheus-data:
 networks:
   sivkov-av-my-netology-hw:
     driver: bridge
