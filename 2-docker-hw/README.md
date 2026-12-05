@@ -161,21 +161,22 @@ networks:
 
 ```
 
-### Задание 4
+### Задание 6
 
-`Приведите ответ в свободной форме........`
 
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
-```
-Поле для вставки кода...
+```yaml
 version: "3.8"
+
 services:
+  pushgateway:
+    image: prom/pushgateway:latest
+    container_name: sivkov-av-netology-pushgateway
+    restart: unless-stopped
+    ports:
+      - "9091:9091"
+    networks:
+      - sivkov-av-my-netology-hw
+      
   prometheus:
     image: prom/prometheus:latest
     container_name: sivkov-av-netology-prometheus
@@ -187,18 +188,25 @@ services:
       - prometheus-data:/prometheus
     networks:
       - sivkov-av-my-netology-hw
-
-  pushgateway:
-    image: prom/pushgateway:latest
-    container_name: sivkov-av-netology-pushgateway
+      
+  grafana:
+    image: grafana/grafana:latest
+    container_name: sivkov-av-netologya-grafana
     restart: unless-stopped
     ports:
-      - "9091:9091"
+      - "80:3000"
+    environment:
+      - GF_PATHS_CONFIG=/etc/grafana/custom.ini
+    volumes:
+      - ./6-04/grafana:/etc/grafana
+      - grafana-data:/var/lib/grafana
     networks:
       - sivkov-av-my-netology-hw
       
 volumes:
   prometheus-data:
+  grafana-data:
+  
 networks:
   sivkov-av-my-netology-hw:
     driver: bridge
@@ -206,12 +214,13 @@ networks:
       driver: default
       config:
         - subnet: 10.5.0.0/16
-
 ```
 
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
-
+`Запуск в detached - режиме: `
+```bash
+docker compose up -d
+```
+---
 
 ### Задание 4
 
