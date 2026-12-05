@@ -106,19 +106,9 @@ networks:
 
 ```
 
-### Задание 4
+### Задание 5
 
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
-```
-Поле для вставки кода...
+```yaml
 version: "3.8"
 services:
   prometheus:
@@ -141,6 +131,20 @@ services:
       - "9091:9091"
     networks:
       - sivkov-av-my-netology-hw
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: sivkov-av-netologya-grafana
+    restart: unless-stopped
+    ports:
+      - "80:3000"
+    environment:
+      - GF_PATHS_CONFIG=/etc/grafana/custom.ini
+    volumes:
+      - configs/grafana:/etc/grafana
+      - grafana-data:/var/lib/grafana
+    networks:
+      - sivkov-av-my-netology-hw
       
 volumes:
   prometheus-data:
@@ -152,11 +156,8 @@ networks:
       config:
         - subnet: 10.5.0.0/16
 
+
 ```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
-
 
 ### Задание 4
 
