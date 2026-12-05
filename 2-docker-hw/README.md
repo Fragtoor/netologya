@@ -53,7 +53,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - ./6-04/prometheus:/etc/prometheus
+      - configs/prometheus:/etc/prometheus
       - prometheus-data:/prometheus
     networks:
       - sivkov-av-my-netology-hw
