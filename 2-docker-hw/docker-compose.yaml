@@ -20,6 +20,20 @@ services:
       - "9091:9091"
     networks:
       - sivkov-av-my-netology-hw
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: sivkov-av-netologya-grafana
+    restart: unless-stopped
+    ports:
+      - "80:3000"
+    environment:
+      - GF_PATHS_CONFIG=/etc/grafana/custom.ini
+    volumes:
+      - ./6-04/grafana:/etc/grafana
+      - grafana-data:/var/lib/grafana
+    networks:
+      - sivkov-av-my-netology-hw
       
 volumes:
   prometheus-data:
