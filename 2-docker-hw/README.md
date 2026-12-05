@@ -71,7 +71,6 @@ networks:
 ### Задание 4
 
 ```yaml
-Поле для вставки кода...
 version: "3.8"
 services:
   prometheus:
