@@ -1,0 +1,11 @@
+groups:
+  - name: netology_alerts
+    rules:
+      - alert: NetologyTestAlert
+        expr: sivkov_av >= 5
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Сработал тестовый алерт (sivkov_av >= 5)"
+          description: "Значение метрики sivkov_av равно {{ $value }}."

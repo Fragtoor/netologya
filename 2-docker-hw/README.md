@@ -1,21 +1,5 @@
 # Домашнее задание к занятию "`Docker. Часть 2`" - `Сивков Александр`
 
-
-### Инструкция по выполнению домашнего задания
-
-   1. Сделайте `fork` данного репозитория к себе в Github и переименуйте его по названию или номеру занятия, например, https://github.com/имя-вашего-репозитория/git-hw или  https://github.com/имя-вашего-репозитория/7-1-ansible-hw).
-   2. Выполните клонирование данного репозитория к себе на ПК с помощью команды `git clone`.
-   3. Выполните домашнее задание и заполните у себя локально этот файл README.md:
-      - впишите вверху название занятия и вашу фамилию и имя
-      - в каждом задании добавьте решение в требуемом виде (текст/код/скриншоты/ссылка)
-      - для корректного добавления скриншотов воспользуйтесь [инструкцией "Как вставить скриншот в шаблон с решением](https://github.com/netology-code/sys-pattern-homework/blob/main/screen-instruction.md)
-      - при оформлении используйте возможности языка разметки md (коротко об этом можно посмотреть в [инструкции  по MarkDown](https://github.com/netology-code/sys-pattern-homework/blob/main/md-instruction.md))
-   4. После завершения работы над домашним заданием сделайте коммит (`git commit -m "comment"`) и отправьте его на Github (`git push origin`);
-   5. В личном кабинете прикрепите и отправьте ссылку на решение в виде md-файла в вашем Github.
-   6. Любые вопросы по выполнению заданий спрашивайте в разделе “Вопросы по заданию” в личном кабинете.
-   
-Желаем успехов в выполнении домашнего задания!
-   
 ---
 
 ### Задание 1
@@ -292,112 +276,16 @@ networks:
 
 ### Задание 8
 
-
 ![Удаление контейнеров, сетей и томов](./img/dz/3.png)
 ![Контейнеры больше не работают](./img/dz/4.png)
 
 ---
 
-### Задание 4
+### Задание 9
 
-`Приведите ответ в свободной форме........`
+![Скриншот в AlertManager](./img/dz/5.png)
+---
 
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
+### Задание 10
 
-```
-Поле для вставки кода...
-version: "3.8"
-services:
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: sivkov-av-netology-prometheus
-    restart: unless-stopped
-    ports:
-      - "9090:9090"
-    volumes:
-      - configs/prometheus:/etc/prometheus
-      - prometheus-data:/prometheus
-    networks:
-      - sivkov-av-my-netology-hw
-
-  pushgateway:
-    image: prom/pushgateway:latest
-    container_name: sivkov-av-netology-pushgateway
-    restart: unless-stopped
-    ports:
-      - "9091:9091"
-    networks:
-      - sivkov-av-my-netology-hw
-      
-volumes:
-  prometheus-data:
-networks:
-  sivkov-av-my-netology-hw:
-    driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: 10.5.0.0/16
-
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
-
-
-### Задание 4
-
-`Приведите ответ в свободной форме........`
-
-1. `Заполните здесь этапы выполнения, если требуется ....`
-2. `Заполните здесь этапы выполнения, если требуется ....`
-3. `Заполните здесь этапы выполнения, если требуется ....`
-4. `Заполните здесь этапы выполнения, если требуется ....`
-5. `Заполните здесь этапы выполнения, если требуется ....`
-6. 
-
-```
-Поле для вставки кода...
-version: "3.8"
-services:
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: sivkov-av-netology-prometheus
-    restart: unless-stopped
-    ports:
-      - "9090:9090"
-    volumes:
-      - configs/prometheus:/etc/prometheus
-      - prometheus-data:/prometheus
-    networks:
-      - sivkov-av-my-netology-hw
-
-  pushgateway:
-    image: prom/pushgateway:latest
-    container_name: sivkov-av-netology-pushgateway
-    restart: unless-stopped
-    ports:
-      - "9091:9091"
-    networks:
-      - sivkov-av-my-netology-hw
-      
-volumes:
-  prometheus-data:
-networks:
-  sivkov-av-my-netology-hw:
-    driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: 10.5.0.0/16
-
-```
-
-`При необходимости прикрепитe сюда скриншоты
-![Название скриншота](ссылка на скриншот)`
-
+---
